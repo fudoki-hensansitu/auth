@@ -2,7 +2,7 @@
 
 風土記（fudoki）や補助金など、fudoki-hensansitu のサービスに共通するアカウントの頁。Cloudflare Worker を1つ作り `auth.fudoki.dev` で出す。持つ機能は Google ログインと、API キーの発行・一覧・失効だけで、どちらも WorkOS（AuthKit と、user scope の API Keys widget）に任せる。退会は WorkOS の利用者削除で行う。fudoki 以外のサービスのキーも同じ頁で発行するので、fudoki とは別の repo にしている。
 
-設計の正本は fudoki の [dd.md](https://github.com/fudoki-hensansitu/fudoki/blob/main/docs/prd/public-api-auth/dd.md)（「アカウントの頁（別 repo）」節）と [ADR 0044](https://github.com/fudoki-hensansitu/fudoki/blob/main/docs/adr/0044-separate-web-and-public-api.md)。
+設計の正本は fudoki の [dd.md](https://github.com/fudoki-hensansitu/fudoki/blob/main/docs/prd/public-api-auth/dd.md)の「アカウントの頁（別 repo）」節。
 
 ## ディレクトリ構造
 

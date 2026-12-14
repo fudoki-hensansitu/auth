@@ -5,6 +5,6 @@ export default defineConfig({
     compatibility_date: '2026-11-09',
   },
   cloudflare: {
-    name: 'auth',
+    name: 'platform',
   },
 });

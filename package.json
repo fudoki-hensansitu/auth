@@ -1,5 +1,5 @@
 {
-  "name": "auth",
+  "name": "platform",
   "private": true,
   "type": "module",
   "scripts": {

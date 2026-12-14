@@ -1,5 +1,5 @@
 import { defineMiddleware } from 'void';
-import { currentUser, sameOrigin, SessionUnavailable, type Current } from '../server/workos';
+import { currentUser, sameOrigin, SessionUnavailable, type Current } from '../lib/workos';
 
 declare module 'void' {
   interface CloudContextVariables {

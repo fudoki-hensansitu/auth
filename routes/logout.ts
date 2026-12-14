@@ -1,5 +1,5 @@
 import { defineHandler } from 'void';
-import { clearSession, currentUser, workos } from '../server/workos';
+import { clearSession, currentUser, workos } from '../lib/workos';
 
 export const POST = defineHandler(async (c) => {
   const current = await currentUser(c).catch(() => null);

@@ -1,5 +1,5 @@
 import { defineHandler } from 'void';
-import { personalOrganizationId, workos } from '../server/workos';
+import { personalOrganizationId, workos } from '../lib/workos';
 
 export const GET = defineHandler(async (c) => {
   const userId = c.get('current').user.id;

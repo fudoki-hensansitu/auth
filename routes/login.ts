@@ -1,6 +1,6 @@
 import { defineHandler } from 'void';
 import { env } from 'void/env';
-import { callbackUrl, issueState, workos } from '../server/workos';
+import { callbackUrl, issueState, workos } from '../lib/workos';
 
 export const GET = defineHandler((c) => {
   const url = workos().userManagement.getAuthorizationUrl({

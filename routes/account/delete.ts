@@ -1,5 +1,5 @@
 import { defineHandler } from 'void';
-import { clearSession, deleteAccount } from '../../server/workos';
+import { clearSession, deleteAccount } from '../../lib/workos';
 
 export const POST = defineHandler(async (c) => {
   await deleteAccount(c.get('current').user.id);

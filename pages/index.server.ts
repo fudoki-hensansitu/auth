@@ -1,5 +1,5 @@
 import { defineHandler, type InferProps } from 'void';
-import { currentUser, SessionUnavailable } from '../server/workos';
+import { currentUser, SessionUnavailable } from '../lib/workos';
 
 export const ssr = false;
 

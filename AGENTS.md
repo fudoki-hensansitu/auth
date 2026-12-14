@@ -1,8 +1,8 @@
-# auth
+# platform
 
-風土記（fudoki）や補助金など、fudoki-hensansitu のサービスに共通するアカウントの頁。Cloudflare Worker を1つ作り `auth.fudoki.dev` で出す。持つ機能は Google ログインと、API キーの発行・一覧・失効だけで、どちらも WorkOS（AuthKit と、user scope の API Keys widget）に任せる。退会は WorkOS の利用者削除で行う。fudoki 以外のサービスのキーも同じ頁で発行するので、fudoki とは別の repo にしている。
+風土記や補助金など、fudoki-hensansitu のサービスに共通するアカウントの頁。Cloudflare Worker を1つ作り `platform.fudoki.dev` で出す。持つ機能は Google ログインと、API キーの発行・一覧・失効で、どちらも WorkOS（AuthKit と、user scope の API Keys widget）に任せる。退会は WorkOS の利用者削除で行う。fudoki 以外のサービスのキーも同じ頁で発行するので、fudoki とは別の repo にしている。platform は repo とドメインの名前で、利用者向けには「風土記」と書く。
 
-設計の正本は fudoki の [dd.md](https://github.com/fudoki-hensansitu/fudoki/blob/main/docs/prd/public-api-auth/dd.md)の「アカウントの頁（別 repo）」節。
+設計の正本は home の wiki の[公開 API の認証](https://github.com/fudoki-hensansitu/home/blob/main/wiki/product/public-api-auth.md)。
 
 ## ディレクトリ構造
 
@@ -14,7 +14,7 @@
 ├── server/          # WorkOS の client とセッションの cookie（__Host-）・POST の Origin の検査
 ├── docs/            # この repo の設計・判断（tracked）
 ├── env.ts           # WorkOS の値の schema（値は fnox と Void の secret）
-├── void.config.ts   # Worker 名（auth）。入口・account は deploy を決めるときに足す
+├── void.config.ts   # Worker 名（platform）。入口・account は deploy を決めるときに足す
 └── vite.config.ts
 ```
 
@@ -33,14 +33,14 @@ mise exec -- bun run check   # 型検査
 
 ## secret
 
-- 手元で使う secret は root の `fnox.toml` に age で暗号化して commit する（[fnox](https://fnox.jdx.dev/)）。鍵は auth 専用にし、個人の age 鍵を recipient に入れない。鍵の作り方・メンバーや agent の追加・値の登録と rotate は home repo（`fudoki-hensansitu/home`）の secrets skill に従う
+- 手元で使う secret は root の `fnox.toml` に age で暗号化して commit する（[fnox](https://fnox.jdx.dev/)）。鍵は platform 専用にし、個人の age 鍵を recipient に入れない。鍵の作り方・メンバーや agent の追加・値の登録と rotate は home repo（`fudoki-hensansitu/home`）の secrets skill に従う
 - repo は public なので、secret だけでなく WorkOS の organization ID・permission 名・client ID などの設定値も平文では tracked なファイルに入れない。実行時に env（Worker の secret・var）で受ける
 - `fnox.toml` には preview（staging）の WorkOS の値だけを入れる。本番の key・client secret は入れず、Cloudflare の Worker secret に置く。WorkOS のアカウント・環境・secret は yuito が持つ
 
 ## 技術スタック
 
 - Bun + TypeScript
-- [Void](https://void.cloud)（Cloudflare Worker `auth`）。`void.lock.json` は Void が生成したら commit する
+- [Void](https://void.cloud)（Cloudflare Worker `platform`）。`void.lock.json` は Void が生成したら commit する
 - WorkOS AuthKit（`@workos-inc/node`、セッションは封じた cookie）・API Keys widget（`@workos-inc/widgets`、user scope）
 - Void の pages（`@void/react`）
 

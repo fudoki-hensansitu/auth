@@ -2,8 +2,6 @@
 
 fudoki-hensansitu のサービス（風土記など）に共通するアカウントの頁です。Google でログインし、各サービスの API キーを発行・一覧・失効します。認証とキーの管理は WorkOS に任せます。
 
-設計は fudoki の [dd.md](https://github.com/fudoki-hensansitu/fudoki/blob/main/docs/prd/public-api-auth/dd.md) を見てください。
-
 ## QuickStart
 
 ```bash
@@ -17,7 +15,7 @@ fnox exec --if-missing error -- mise exec -- bun run dev
 ## WorkOS の準備
 
 - AuthKit の認証方法は Google だけを有効にする
-- 全利用者が入る organization（developers）を1つ作る。ログインした利用者はここに入る
+- organization は利用者ごとに作る（初めてログインしたときに、利用者 ID を external ID にして作り、その利用者を入れる）。退会で一緒に消す
 - organization の member の role に、自分の API キーを管理する widget の permission を与える
 - 各サービスの api が受ける API キーの permission を作る（名前は非公開の手順書に置く）
 

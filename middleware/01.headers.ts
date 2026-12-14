@@ -15,6 +15,6 @@ const CSP = [
 
 export default defineMiddleware(async (c, next) => {
   await next();
-  c.header('Content-Security-Policy', CSP);
+  c.header('Content-Security-Policy', import.meta.env.DEV ? "frame-ancestors 'none'" : CSP);
   c.header('X-Frame-Options', 'DENY');
 });

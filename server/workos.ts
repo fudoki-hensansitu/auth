@@ -52,6 +52,8 @@ export async function currentUser(c: Context) {
   return { user: refreshed.user, sessionId: refreshed.sessionId };
 }
 
+export type Current = NonNullable<Awaited<ReturnType<typeof currentUser>>>;
+
 export async function joinDevelopers(userId: string): Promise<void> {
   const client = workos();
   const memberships = await client.userManagement.listOrganizationMemberships({ userId, organizationId: env.WORKOS_DEVELOPERS_ORG_ID });

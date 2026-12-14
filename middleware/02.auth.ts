@@ -1,0 +1,28 @@
+import { defineMiddleware } from 'void';
+import { currentUser, sameOrigin, SessionUnavailable, type Current } from '../server/workos';
+
+declare module 'void' {
+  interface CloudContextVariables {
+    current: Current;
+  }
+}
+
+const PUBLIC_PATHS = new Set(['/', '/login', '/callback', '/logout']);
+const STATIC_PREFIXES = ['/__void/', '/assets/'];
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+export default defineMiddleware(async (c, next) => {
+  const path = new URL(c.req.url).pathname;
+  if (STATIC_PREFIXES.some((prefix) => path.startsWith(prefix))) return next();
+  if (!SAFE_METHODS.has(c.req.method) && !sameOrigin(c)) return c.text('この頁から操作してください', 403);
+  if (PUBLIC_PATHS.has(path)) return next();
+
+  const current = await currentUser(c).catch((e) => {
+    if (e instanceof SessionUnavailable) return 'unavailable' as const;
+    throw e;
+  });
+  if (current === 'unavailable') return c.json({ error: '時間をおいて試してください' }, 503);
+  if (!current) return c.req.header('accept')?.includes('text/html') ? c.redirect('/') : c.json({ error: 'ログインしてください' }, 401);
+  c.set('current', current);
+  await next();
+});

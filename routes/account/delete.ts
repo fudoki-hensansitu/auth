@@ -1,11 +1,8 @@
 import { defineHandler } from 'void';
-import { clearSession, currentUser, sameOrigin, workos } from '../../server/workos';
+import { clearSession, deleteAccount } from '../../server/workos';
 
 export const POST = defineHandler(async (c) => {
-  if (!sameOrigin(c)) return c.text('この頁から操作してください', 403);
-  const current = await currentUser(c);
-  if (!current) return c.redirect('/');
-  await workos().userManagement.deleteUser(current.user.id);
+  await deleteAccount(c.get('current').user.id);
   clearSession(c);
   return c.redirect('/');
 });

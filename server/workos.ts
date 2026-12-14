@@ -1,6 +1,6 @@
 import type { Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { WorkOS } from '@workos-inc/node';
+import { NotFoundException, WorkOS } from '@workos-inc/node';
 import { env } from 'void/env';
 
 const SESSION_COOKIE = '__Host-session';
@@ -52,9 +52,32 @@ export async function currentUser(c: Context) {
   return { user: refreshed.user, sessionId: refreshed.sessionId };
 }
 
-export async function joinDevelopers(userId: string): Promise<void> {
+export type Current = NonNullable<Awaited<ReturnType<typeof currentUser>>>;
+
+const personalOrganization = (userId: string) =>
+  workos()
+    .organizations.getOrganizationByExternalId(userId)
+    .catch((e) => {
+      if (e instanceof NotFoundException) return null;
+      throw e;
+    });
+
+export async function personalOrganizationId(userId: string): Promise<string | null> {
+  return (await personalOrganization(userId))?.id ?? null;
+}
+
+export async function ensurePersonalOrganization(user: { id: string; email: string }): Promise<void> {
   const client = workos();
-  const memberships = await client.userManagement.listOrganizationMemberships({ userId, organizationId: env.WORKOS_DEVELOPERS_ORG_ID });
+  const organization =
+    (await personalOrganization(user.id)) ??
+    (await client.organizations.createOrganization({ name: user.email, externalId: user.id }, { idempotencyKey: `personal-organization-${user.id}` }));
+  const memberships = await client.userManagement.listOrganizationMemberships({ userId: user.id, organizationId: organization.id });
   if (memberships.data.length > 0) return;
-  await client.userManagement.createOrganizationMembership({ userId, organizationId: env.WORKOS_DEVELOPERS_ORG_ID });
+  await client.userManagement.createOrganizationMembership({ userId: user.id, organizationId: organization.id });
+}
+
+export async function deleteAccount(userId: string): Promise<void> {
+  const organizationId = await personalOrganizationId(userId);
+  await workos().userManagement.deleteUser(userId);
+  if (organizationId) await workos().organizations.deleteOrganization(organizationId);
 }

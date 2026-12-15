@@ -10,7 +10,7 @@
 .
 ├── pages/           # 頁（React）。ログイン前の案内と、API Keys widget・ログアウト・退会
 ├── routes/          # Void の route。ログイン（/login・/callback）・/logout・/account/delete・/widget-token
-├── middleware/      # 全応答の header（CSP・iframe に埋めさせない）と、ログインが要る道の検査
+├── middleware/      # 全応答の header（CSP・iframe に埋めさせない・検索に載せない）と、ログインが要る道の検査
 ├── lib/             # WorkOS の client とセッションの cookie（__Host-）・POST の Origin の検査
 ├── env.ts           # WorkOS の値の schema（値は fnox と Void の secret）
 ├── void.config.ts   # Worker 名（platform）と公開先（platform.fudoki.dev の Custom Domain）

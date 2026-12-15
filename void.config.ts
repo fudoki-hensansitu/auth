@@ -6,5 +6,6 @@ export default defineConfig({
   },
   cloudflare: {
     name: 'platform',
+    routes: [{ pattern: 'platform.fudoki.dev', custom_domain: true }],
   },
 });

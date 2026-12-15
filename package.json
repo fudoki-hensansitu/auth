@@ -13,12 +13,12 @@
     "@types/react-dom": "19.3.0",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "void": "1.14.0"
+    "void": "1.12.2"
   },
   "dependencies": {
     "@radix-ui/themes": "3.3.0",
     "@tanstack/react-query": "5.108.6",
-    "@void/react": "1.13.1",
+    "@void/react": "1.12.2",
     "@workos-inc/node": "12.4.2",
     "@workos-inc/widgets": "1.24.1",
     "hono": "4.13.23",

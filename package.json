@@ -13,7 +13,7 @@
     "@types/react-dom": "19.3.0",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "void": "1.13.1"
+    "void": "1.14.0"
   },
   "dependencies": {
     "@radix-ui/themes": "3.3.0",
@@ -24,8 +24,5 @@
     "hono": "4.13.23",
     "react": "19.3.1",
     "react-dom": "19.3.1"
-  },
-  "patchedDependencies": {
-    "void@1.13.1": "patches/void@1.13.1.patch"
   }
 }

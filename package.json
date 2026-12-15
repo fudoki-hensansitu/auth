@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "prepare": "void prepare",
-    "check": "void prepare && tsc --noEmit"
+    "check": "void prepare && tsc --noEmit",
+    "deploy": "void deploy --platform cloudflare"
   },
   "devDependencies": {
     "@types/react": "19.3.3",

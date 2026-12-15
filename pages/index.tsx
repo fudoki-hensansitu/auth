@@ -2,6 +2,7 @@ import '@radix-ui/themes/styles.css';
 import '@workos-inc/widgets/styles.css';
 import './index.css';
 import { ApiKeys, WorkOsWidgets } from '@workos-inc/widgets';
+import { WorkOsLocaleProvider } from '@workos-inc/widgets-i18n';
 import type { Props } from './index.server';
 
 async function widgetToken(): Promise<string> {
@@ -40,9 +41,11 @@ export default function Account({ email, unavailable }: Props) {
       </header>
       <h1>API キー</h1>
       <p>キーは発行したときに一度だけ表示されます。漏れたキーはここで失効させてください（効くまで最長 5 分）。</p>
-      <WorkOsWidgets>
-        <ApiKeys authToken={widgetToken} scope="user" />
-      </WorkOsWidgets>
+      <WorkOsLocaleProvider locale="ja">
+        <WorkOsWidgets>
+          <ApiKeys authToken={widgetToken} scope="user" />
+        </WorkOsWidgets>
+      </WorkOsLocaleProvider>
       <section className="danger">
         <h2>退会</h2>
         <p>アカウントを削除すると、発行した API キーはすべて使えなくなります。</p>

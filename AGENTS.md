@@ -13,7 +13,7 @@
 ├── middleware/      # 全応答の header（CSP・iframe に埋めさせない）と、ログインが要る道の検査
 ├── lib/             # WorkOS の client とセッションの cookie（__Host-）・POST の Origin の検査
 ├── env.ts           # WorkOS の値の schema（値は fnox と Void の secret）
-├── void.config.ts   # Worker 名（platform）。入口・account は deploy を決めるときに足す
+├── void.config.ts   # Worker 名（platform）と公開先（platform.fudoki.dev の Custom Domain）
 └── vite.config.ts
 ```
 

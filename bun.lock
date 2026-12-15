@@ -23,6 +23,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "void@1.13.1": "patches/void@1.13.1.patch",
+  },
   "packages": {
     "@ark/schema": ["@ark/schema@0.56.8", "", { "dependencies": { "@ark/util": "0.56.8" } }, "sha512-R05TOe85oQBGFFw2zKMuZpqkXibLKuC/aJt6VwFn5Cjc4x3NkWfhvGRpRDycNkj3ddcHnOPtIsmjVowJO9Yxdw=="],
 

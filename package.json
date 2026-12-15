@@ -21,7 +21,7 @@
     "@void/react": "1.12.2",
     "@workos-inc/node": "12.4.2",
     "@workos-inc/widgets": "1.24.1",
-    "hono": "4.13.23",
+    "hono": "4.13.19",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   }

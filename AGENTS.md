@@ -9,10 +9,11 @@
 ```
 .
 ├── pages/           # 頁（React）。ログイン前の案内と、API Keys widget・ログアウト・退会
-├── routes/          # Void の route。ログイン（/login・/callback）・/logout・/account/delete・/widget-token
+├── routes/          # Void の route。ログイン（/login・/callback）・/logout・/account/delete・/widget-token と、fudoki-api が service binding で呼ぶ /internal/api-keys/verify
 ├── middleware/      # 全応答の header（CSP・iframe に埋めさせない・検索に載せない）と、ログインが要る道の検査
-├── lib/             # WorkOS の client とセッションの cookie（__Host-）・POST の Origin の検査
-├── env.ts           # WorkOS の値の schema（値は fnox と Void の secret）
+├── lib/             # WorkOS の client とセッションの cookie（__Host-）・POST の Origin の検査、/internal/ の門番と API キーの検証
+├── tests/           # bun test（/internal/ の門番と API キーの検証）
+├── env.ts           # WorkOS の値と PLATFORM_INTERNAL_SECRET の schema（値は fnox と Void の secret）
 ├── void.config.ts   # Worker 名（platform）と公開先（platform.fudoki.dev の Custom Domain）
 └── vite.config.ts
 ```
@@ -26,6 +27,7 @@ mise install
 mise exec -- bun install
 mise exec -- bun run dev     # vite dev
 mise exec -- bun run check   # 型検査
+mise exec -- bun run test    # unit テスト（bun test）
 mise exec -- bun run deploy  # 本番へ。main に merge すると deploy workflow も同じことをする
 ```
 
@@ -37,7 +39,8 @@ mise exec -- bun run deploy  # 本番へ。main に merge すると deploy workf
 - repo は public なので、secret だけでなく WorkOS の organization ID・permission 名・client ID などの設定値も平文では tracked なファイルに入れない。実行時に env（Worker の secret・var）で受ける
 - `fnox.toml` には preview（staging）の WorkOS の値だけを入れる。本番の key・client secret は入れず、Cloudflare の Worker secret に置く。WorkOS のアカウント・環境・secret は yuito が持つ
 - deploy workflow は GitHub secret の `CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID` で Cloudflare に出す。Worker secret は deploy で消えない
-- PR ごとに deploy-preview workflow が `https://pr-<番号>.platform.fudoki.dev` に Worker Preview を出し、閉じたら消す。preview の secret は本番と別で、Previews の base config に staging の値を置く（`bunx wrangler preview base-config secret put <名前> --worker-name platform`）
+- `PLATFORM_INTERNAL_SECRET` は fudoki-api（Worker）が `/internal/api-keys/verify` を呼ぶときに `x-internal-secret` header で送る共有の値。platform と fudoki-api の両方に同じ値を Worker secret で置く（本番は `void secret put PLATFORM_INTERNAL_SECRET`）。`/internal/` は公開の hostname からも届くので、値が無い・違う・POST 以外は 404 にする。未設定でも頁は動き、検証だけが 404 になる
+- PR ごとに deploy-preview workflow が `https://pr-<番号>.platform.fudoki.dev` に Worker Preview を出し、閉じたら消す。preview の secret は本番と別で、Previews の base config に staging の値を置く（`bunx wrangler preview base-config secret put <名前> --worker-name platform`）。`PLATFORM_INTERNAL_SECRET` も base config に置き、fudoki-api の preview と同じ値にする
 
 ## 技術スタック
 

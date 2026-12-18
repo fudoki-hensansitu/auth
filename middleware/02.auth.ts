@@ -7,7 +7,7 @@ declare module 'void' {
   }
 }
 
-const PUBLIC_PATHS = new Set(['/', '/login', '/callback', '/logout']);
+const PUBLIC_PATHS = new Set(['/', '/login', '/callback', '/logout', '/account/deleted']);
 const STATIC_PREFIXES = ['/__void/', '/assets/'];
 const DEV_MODULE_PREFIXES = ['/@', '/node_modules/', '/pages/'];
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);

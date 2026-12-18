@@ -7,7 +7,7 @@
   --gray-12: var(--foreground);
 }
 
-[data-radius] {
+[data-radius='medium'] {
   --radius-factor: 2;
 }
 

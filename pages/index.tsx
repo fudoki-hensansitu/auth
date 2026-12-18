@@ -4,7 +4,7 @@ import './index.css';
 import './api-keys.css';
 import { ApiKeys, WorkOsWidgets, type WorkOsWidgetsProps } from '@workos-inc/widgets';
 import { WorkOsLocaleProvider } from '@workos-inc/widgets-i18n';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
 import { Title } from '@/components/ui/title';
@@ -29,18 +29,32 @@ function KeysUnavailable() {
   );
 }
 
+const FIRST_LOAD_ATTEMPTS = 3;
+
+function fetchWidgetToken(): Promise<string | null> {
+  return fetch('/widget-token', { cache: 'no-store' })
+    .then((res) => (res.ok ? (res.json() as Promise<{ token?: unknown }>) : null))
+    .then((body) => (typeof body?.token === 'string' ? body.token : null))
+    .catch(() => null);
+}
+
 function KeysWidget() {
   const [failed, setFailed] = useState(false);
+  const loaded = useRef(false);
   const authToken = useCallback(async () => {
-    const token = await fetch('/widget-token', { cache: 'no-store' })
-      .then((res) => (res.ok ? (res.json() as Promise<{ token?: unknown }>) : null))
-      .then((body) => (typeof body?.token === 'string' ? body.token : null))
-      .catch(() => null);
-    if (!token) {
-      setFailed(true);
-      throw new Error('widget token unavailable');
+    for (let attempt = 1; ; attempt++) {
+      const token = await fetchWidgetToken();
+      if (token) {
+        loaded.current = true;
+        return token;
+      }
+      if (loaded.current) throw new Error('widget token unavailable');
+      if (attempt === FIRST_LOAD_ATTEMPTS) {
+        setFailed(true);
+        throw new Error('widget token unavailable');
+      }
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
     }
-    return token;
   }, []);
 
   if (failed) return <KeysUnavailable />;
@@ -76,7 +90,7 @@ export default function ApiKeysPage({ viewer, unavailable }: Props) {
   return (
     <AppShell active="keys" viewer={viewer}>
       <Title size="h1">API キー</Title>
-      <p className="text-sm text-muted-foreground">発行したときに一度だけ表示します。</p>
+      <p className="text-sm text-muted-foreground">発行したときに一度だけ表示します。漏れたキーはここで失効させてください（効くまで最長 5 分）。</p>
       <div className="mt-4">
         <KeysWidget />
       </div>

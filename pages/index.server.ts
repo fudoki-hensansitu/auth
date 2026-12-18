@@ -1,4 +1,5 @@
 import { defineHandler, type InferProps } from 'void';
+import { toViewer } from '../lib/viewer';
 import { currentUser, SessionUnavailable } from '../lib/workos';
 
 export const ssr = false;
@@ -9,9 +10,9 @@ export const loader = defineHandler(async (c) => {
   c.header('Cache-Control', 'no-store');
   try {
     const current = await currentUser(c);
-    return { email: current?.user.email ?? null, unavailable: false };
+    return { viewer: current ? toViewer(current.user) : null, unavailable: false };
   } catch (e) {
     if (!(e instanceof SessionUnavailable)) throw e;
-    return { email: null, unavailable: true };
+    return { viewer: null, unavailable: true };
   }
 });

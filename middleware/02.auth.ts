@@ -10,7 +10,7 @@ declare module 'void' {
 
 const PUBLIC_PATHS = new Set(['/', '/login', '/callback', '/logout']);
 const STATIC_PREFIXES = ['/__void/', '/assets/'];
-const DEV_MODULE_PREFIXES = ['/@', '/node_modules/', '/pages/'];
+const DEV_MODULE_PREFIXES = ['/@', '/node_modules/', '/pages/', '/components/', '/lib/', '/hooks/'];
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export default defineMiddleware(async (c, next) => {

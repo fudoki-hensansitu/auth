@@ -32,12 +32,15 @@ function KeysUnavailable() {
 function KeysWidget() {
   const [failed, setFailed] = useState(false);
   const authToken = useCallback(async () => {
-    const res = await fetch('/widget-token', { cache: 'no-store' }).catch(() => null);
-    if (!res?.ok) {
+    const token = await fetch('/widget-token', { cache: 'no-store' })
+      .then((res) => (res.ok ? (res.json() as Promise<{ token?: unknown }>) : null))
+      .then((body) => (typeof body?.token === 'string' ? body.token : null))
+      .catch(() => null);
+    if (!token) {
       setFailed(true);
-      throw new Error(`widget token: ${res?.status ?? 'network'}`);
+      throw new Error('widget token unavailable');
     }
-    return ((await res.json()) as { token: string }).token;
+    return token;
   }, []);
 
   if (failed) return <KeysUnavailable />;

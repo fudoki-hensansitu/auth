@@ -1,6 +1,8 @@
 import { defineHandler, type InferProps } from 'void';
 import { toViewer } from '../lib/viewer';
 
+export const ssr = false;
+
 export type Props = InferProps<typeof loader>;
 
 export const loader = defineHandler((c) => {

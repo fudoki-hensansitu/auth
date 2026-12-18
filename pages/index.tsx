@@ -16,16 +16,16 @@ async function widgetToken(): Promise<string> {
 export default function ApiKeysPage({ viewer, unavailable }: Props) {
   if (unavailable) {
     return (
-      <main className="mx-auto max-w-[720px] px-4 py-8">
-        <h1>API キー</h1>
+      <main className="mx-auto grid max-w-[720px] justify-items-start gap-4 px-4 py-8">
+        <Title size="h1">API キー</Title>
         <p>ログインの確認ができませんでした。時間をおいて頁を読み込み直してください。</p>
       </main>
     );
   }
   if (!viewer) {
     return (
-      <main className="mx-auto max-w-[720px] px-4 py-8">
-        <h1>API キーの発行</h1>
+      <main className="mx-auto grid max-w-[720px] justify-items-start gap-4 px-4 py-8">
+        <Title size="h1">API キーの発行</Title>
         <p>風土記などの API を呼ぶためのキーを発行します。Google アカウントでログインしてください。</p>
         <a className="inline-block rounded-lg bg-primary px-4 py-2 text-primary-foreground" href="/login">
           Google でログイン

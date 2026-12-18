@@ -1,7 +1,7 @@
 import { ChartBarIcon, KeyIcon, SignOutIcon, UserCircleIcon, type Icon } from '@phosphor-icons/react';
 import { Link } from '@void/react';
 import type { ReactNode } from 'react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
 import type { Viewer } from '@/lib/viewer';
@@ -25,7 +25,9 @@ function NavUser({ viewer }: { viewer: Viewer }) {
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-(--anchor-width) min-w-56">
-        <DropdownMenuLabel className="truncate">{viewer.email}</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="truncate">{viewer.email}</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <form method="post" action="/logout">
           <DropdownMenuItem nativeButton render={<button type="submit" className="w-full" />}>

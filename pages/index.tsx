@@ -4,6 +4,7 @@ import './index.css';
 import { ApiKeys, WorkOsWidgets } from '@workos-inc/widgets';
 import { WorkOsLocaleProvider } from '@workos-inc/widgets-i18n';
 import { AppShell } from '@/components/app-shell';
+import { SignIn } from '@/components/sign-in';
 import { Title } from '@/components/ui/title';
 import type { Props } from './index.server';
 
@@ -22,17 +23,7 @@ export default function ApiKeysPage({ viewer, unavailable }: Props) {
       </main>
     );
   }
-  if (!viewer) {
-    return (
-      <main className="mx-auto grid max-w-[720px] justify-items-start gap-4 px-4 py-8">
-        <Title size="h1">API キーの発行</Title>
-        <p>風土記などの API を呼ぶためのキーを発行します。Google アカウントでログインしてください。</p>
-        <a className="inline-block rounded-lg bg-primary px-4 py-2 text-primary-foreground" href="/login">
-          Google でログイン
-        </a>
-      </main>
-    );
-  }
+  if (!viewer) return <SignIn />;
   return (
     <AppShell active="keys" viewer={viewer}>
       <Title size="h1">API キー</Title>

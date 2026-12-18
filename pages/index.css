@@ -79,7 +79,7 @@
 @layer base {
   * { border-color: var(--border); }
   html { background: var(--background); }
-  body { margin: 0; background: var(--background); color: var(--foreground); font: 400 16px/1.8 var(--font-sans); letter-spacing: 0.03em; -webkit-font-smoothing: antialiased; word-break: auto-phrase; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font: 400 16px/1.8 var(--font-sans); letter-spacing: 0.03em; -webkit-font-smoothing: antialiased; word-break: auto-phrase; overflow-x: clip; }
   button:not(:disabled) { cursor: pointer; }
   :is(h1, h2) { text-wrap: balance; }
   p { text-wrap: pretty; }

@@ -52,14 +52,17 @@ function AppSidebar({ active, viewer }: { active: Section; viewer: Viewer }) {
             {NAV.map(({ id, label, icon: NavIcon, href }) => (
               <SidebarMenuItem key={id}>
                 {href ? (
-                  <SidebarMenuButton isActive={id === active} render={<Link href={href} />}>
+                  <SidebarMenuButton isActive={id === active} render={<Link href={href} aria-current={id === active ? 'page' : undefined} />}>
                     <NavIcon />
                     <span>{label}</span>
                   </SidebarMenuButton>
                 ) : (
                   <SidebarMenuButton disabled className="disabled:text-muted-foreground disabled:opacity-100">
                     <NavIcon />
-                    <span>{label}</span>
+                    <span>
+                      {label}
+                      <span className="sr-only">（準備中）</span>
+                    </span>
                   </SidebarMenuButton>
                 )}
               </SidebarMenuItem>
@@ -86,7 +89,7 @@ export function AppShell({ active, viewer, children }: { active: Section; viewer
         <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
           <SidebarTrigger />
           <Link href="/" className="flex items-center">
-            <Logo className="h-5 w-auto text-primary" />
+            <Logo className="h-6 w-auto text-primary" />
           </Link>
         </header>
         <div className="w-full max-w-[960px] px-4 pt-6 pb-16 md:px-12 md:pt-10">{children}</div>

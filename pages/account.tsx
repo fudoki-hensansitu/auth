@@ -1,4 +1,5 @@
 import './index.css';
+import { useState } from 'react';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -17,6 +18,7 @@ function GoogleMark() {
 }
 
 export default function AccountPage({ viewer }: Props) {
+  const [deleting, setDeleting] = useState(false);
   return (
     <AppShell active="account" viewer={viewer}>
       <div className="flex flex-col gap-6">
@@ -45,12 +47,20 @@ export default function AccountPage({ viewer }: Props) {
           </div>
           <Dialog>
             <DialogTrigger render={<Button variant="outline" className="h-11 rounded-full px-4 text-destructive hover:text-destructive" />}>アカウントを削除する</DialogTrigger>
-            <DialogContent showCloseButton={false} className="text-base sm:max-w-[480px]">
+            <DialogContent showCloseButton={false} className="text-base sm:max-w-132">
               <DialogTitle render={<Title size="h3" as="h2" />}>アカウントを削除しますか</DialogTitle>
               <DialogDescription className="text-base text-foreground">発行した API キーは、すべてすぐに使えなくなります。元に戻せません。</DialogDescription>
-              <form method="post" action="/account/delete" className="flex justify-end gap-3">
+              <form
+                method="post"
+                action="/account/delete"
+                className="flex justify-end gap-3"
+                onSubmit={(event) => {
+                  if (deleting) event.preventDefault();
+                  setDeleting(true);
+                }}
+              >
                 <DialogClose render={<Button variant="outline" className="h-11 rounded-full border-foreground px-5" />}>やめる</DialogClose>
-                <Button type="submit" className="h-11 rounded-full bg-destructive px-6 text-background hover:bg-destructive/90">
+                <Button type="submit" disabled={deleting} className="h-11 rounded-full bg-destructive px-6 text-background hover:bg-destructive/90">
                   削除する
                 </Button>
               </form>

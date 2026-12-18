@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 export default function AccountDeletedPage() {
   return (
     <main className="grid min-h-svh place-items-center px-4 py-8">
-      <div className="flex w-full max-w-[480px] flex-col items-start gap-4 rounded-2xl border p-6">
+      <div className="flex w-full max-w-132 flex-col items-start gap-4 rounded-2xl border p-6">
         <Logo className="h-7 w-auto text-primary" />
         <Title size="h1">アカウントを削除しました</Title>
         <p>発行していた API キーは使えなくなりました。また使うときは、もう一度ログインしてください。</p>
